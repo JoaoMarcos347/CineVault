@@ -11,7 +11,6 @@
     <img src="https://img.shields.io/badge/OMDb_API-003B6F?style=flat" alt="OMDb API" />
   </p>
 
-  <a href="#demo">Demo</a> &bull;
   <a href="#funcionalidades">Funcionalidades</a> &bull;
   <a href="#como-rodar">Como Rodar</a> &bull;
   <a href="#aprendizados">Aprendizados</a>
@@ -24,14 +23,6 @@
 O **CineVault** é uma aplicação web que permite pesquisar filmes usando a [OMDb API](https://www.omdbapi.com/) (base de dados do IMDb) e salvar seus favoritos em uma lista pessoal. Os dados persistem no `localStorage` do navegador, sem necessidade de backend.
 
 O projeto foi construido com foco em boas praticas de frontend: design responsivo, acessibilidade, feedback visual ao usuario e uma UI moderna com tema dark + glassmorphism.
-
----
-
-## Demo
-
-> **Em breve:** adicione aqui o link do deploy (GitHub Pages, Vercel ou Netlify).
-
-<!-- ![CineVault Screenshot](assets/screenshot.png) -->
 
 ---
 
@@ -64,8 +55,6 @@ O projeto foi construido com foco em boas praticas de frontend: design responsiv
 ---
 
 ## Como Rodar
-
-### Instalacao
 
 ```bash
 # Clone o repositorio
