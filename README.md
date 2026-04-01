@@ -147,5 +147,5 @@ Distribuido sob a licenca MIT. Veja `LICENSE` para mais informacoes.
   Feito por <strong>Joao Marcos</strong> — em busca de oportunidades fullstack!
 
   [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joão-marcos-alves-aleixo-moreira-79978834a)
-  [![GitHub](https://github.com/JoaoMarcos347)
+  [![GitHub](https://github.com/JoaoMarcos347)]
 </div>
