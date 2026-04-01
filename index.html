@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineVault</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="modal.css" />
+    <link rel="stylesheet" href="/src/notie-master/dist/notie.min.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo-wrapper">
+        <img src="/assets/logo_1.png" alt="CineVault logo" width="100" />
+        <img src="/assets/logo_2.png" alt="CineVault" width="350" />
+      </div>
+      <div id="search-container">
+        <div class="input-wrapper movie-name-wrapper">
+          <label for="movie-name">Nome do Filme:</label>
+          <input type="text" id="movie-name" />
+        </div>
+        <div class="input-wrapper movie-year-wrapper">
+          <label for="movie-year">Ano do Filme:</label>
+          <input type="text" id="movie-year" />
+        </div>
+        <button id="search-btn" aria-label="Pesquisar filme">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <h2>Vault de Filmes <span id="movie-count"></span></h2>
+      <section id="movie-list">
+        <article>
+          <img
+            src="https://m.media-amazon.com/images/M/MV5BNWE5MGI3MDctMmU5Ni00YzI2LWEzMTQtZGIyZDA5MzQzNDBhXkEyXkFqcGc@._V1_SX300.jpg"
+            alt="poster do filme"
+          />
+          <button class="remove-btn">
+            <i class="bi bi-trash3-fill"></i>Remover
+          </button>
+        </article>
+      </section>
+    </main>
+    <article id="modal-overlay" class="overlay">
+      <div id="modal-background"></div>
+      <div id="modal-container">
+        <button id="modal-close" aria-label="Fechar modal">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <h2 id="movie-title"></h2>
+        <div id="modal-body">
+          <img id="movie-poster" src="" alt="" />
+          <div id="movie-info">
+            <h4>Sinopse:</h4>
+            <p id="movie-plot"></p>
+            <div id="movie-genre">
+              <h4>Gênero:</h4>
+              <h5></h5>
+            </div>
+            <div id="movie-cast">
+              <h4>Elenco:</h4>
+              <h5></h5>
+            </div>
+          </div>
+        </div>
+        <footer id="modal-footer">
+          <button id="add-to-list">Adicionar ao Vault</button>
+        </footer>
+      </div>
+    </article>
+    <script src="key.js"></script>
+    <script src="modal.js"></script>
+    <script src="script.js"></script>
+    <script src="/src/notie-master/dist/notie.min.js"></script>
+  </body>
+</html>

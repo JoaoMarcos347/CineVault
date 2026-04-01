@@ -1,0 +1,229 @@
+/* ===== MODAL OVERLAY ===== */
+
+#modal-overlay {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.overlay {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== BACKDROP ===== */
+
+#modal-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* ===== MODAL CONTAINER ===== */
+
+#modal-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  padding: 2rem;
+}
+
+/* Scrollbar */
+#modal-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+#modal-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#modal-container::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+/* ===== CLOSE BUTTON ===== */
+
+#modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition), border-color var(--transition);
+}
+
+#modal-close:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--text-muted);
+}
+
+#modal-close:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ===== MODAL HEADER ===== */
+
+#movie-title {
+  font-family: 'Righteous', sans-serif;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-align: center;
+  padding: 0.5rem 2.5rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ===== MODAL BODY ===== */
+
+#modal-body {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem 0 1rem;
+}
+
+#movie-poster {
+  border-radius: var(--radius-md);
+  width: 200px;
+  height: auto;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+#movie-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  min-width: 0;
+}
+
+#movie-plot {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+#movie-info h4 {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+
+#movie-info h5 {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+#movie-genre,
+#movie-cast {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== MODAL FOOTER ===== */
+
+#modal-footer {
+  text-align: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+#add-to-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.75rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--gold);
+  color: var(--bg-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+#add-to-list:hover {
+  background: var(--gold-hover);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-1px);
+}
+
+#add-to-list:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+  #modal-overlay {
+    padding: 1rem;
+    align-items: flex-end;
+  }
+
+  #modal-container {
+    max-width: 100%;
+    max-height: 85vh;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  #modal-body {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #movie-poster {
+    width: 160px;
+  }
+
+  #movie-info {
+    text-align: center;
+  }
+
+  #movie-title {
+    font-size: 1.2rem;
+    padding: 0.5rem 2rem 1rem;
+  }
+}

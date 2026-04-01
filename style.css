@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Righteous&display=swap');
+
+:root {
+  --bg-dark: #0F0F0F;
+  --bg-card: #1A1A2E;
+  --bg-card-hover: #22223a;
+  --surface: #16213E;
+  --gold: #F5C518;
+  --gold-hover: #E6A800;
+  --gold-soft: rgba(245, 197, 24, 0.15);
+  --text-primary: #F0F0F0;
+  --text-secondary: #A0A0B8;
+  --text-muted: #6B6B80;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(245, 197, 24, 0.3);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(245, 197, 24, 0.15);
+  --transition: 200ms ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER / NAVBAR ===== */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(15, 15, 15, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#search-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.input-wrapper label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.movie-name-wrapper input {
+  width: 260px;
+}
+
+.movie-year-wrapper input {
+  width: 80px;
+}
+
+.input-wrapper input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input-wrapper input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-wrapper input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+#search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--gold);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+#search-btn:hover {
+  background: var(--gold);
+  color: var(--bg-dark);
+  box-shadow: var(--shadow-glow);
+}
+
+#search-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ===== MAIN CONTENT ===== */
+
+main {
+  flex: 1;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+
+main > h2 {
+  font-family: 'Righteous', sans-serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
+}
+
+/* ===== MOVIE GRID ===== */
+
+#movie-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+#movie-list article {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  cursor: pointer;
+}
+
+#movie-list article:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-gold);
+}
+
+#movie-list article img {
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+
+.remove-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.remove-btn:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: -2px;
+}
+
+/* ===== MOVIE COUNTER ===== */
+
+#movie-count {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+/* ===== SKELETON LOADING ===== */
+
+.skeleton-loading #movie-title,
+.skeleton-loading #movie-poster,
+.skeleton-loading #movie-plot,
+.skeleton-loading #movie-genre h5,
+.skeleton-loading #movie-cast h5,
+.skeleton-loading #add-to-list {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--bg-card-hover) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  color: transparent !important;
+  border-color: transparent !important;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.skeleton-loading #movie-title {
+  min-height: 2rem;
+  width: 60%;
+  margin: 0 auto;
+}
+
+.skeleton-loading #movie-poster {
+  min-height: 280px;
+  min-width: 200px;
+}
+
+.skeleton-loading #movie-plot {
+  min-height: 4.5rem;
+}
+
+.skeleton-loading #movie-genre h5,
+.skeleton-loading #movie-cast h5 {
+  min-height: 1.2rem;
+  width: 80%;
+}
+
+.skeleton-loading #add-to-list {
+  min-height: 2.5rem;
+  min-width: 180px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== EMPTY STATE ===== */
+
+#movie-list:empty::after {
+  content: 'Seu Vault está vazio. Pesquise um filme para começar!';
+  grid-column: 1 / -1;
+  padding: 4rem 1rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  #search-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .movie-name-wrapper input {
+    width: 180px;
+  }
+
+  main > h2 {
+    font-size: 1.4rem;
+  }
+
+  #movie-list {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  #movie-list article img {
+    height: 210px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-wrapper img:last-child {
+    width: 200px;
+  }
+
+  #search-container {
+    width: 100%;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .movie-name-wrapper input,
+  .movie-year-wrapper input {
+    width: 100%;
+  }
+
+  #movie-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 0;
+  }
+
+  #movie-list article img {
+    height: 180px;
+  }
+}
+
+/* ===== NOTIE OVERRIDES ===== */
+
+.notie-container {
+  z-index: 60 !important;
+}
+
+/* ===== ACCESSIBILITY ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
